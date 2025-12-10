@@ -1,0 +1,54 @@
+
+The commands I used to setup the environment
+
+	npm install react-router-dom@6  // install react-router-dom ver.6
+
+	npm install @mui/material @emotion/react @emotion/styled @mui/icons-material
+
+	npm i react-swipeable  // install swipeable  https://nearform.com/open-source/react-swipeable/docs/
+
+
+
+
+Icons ( https://mui.com/material-ui/material-icons/ )
+	
+	edit: import EditIcon from '@mui/icons-material/Edit';
+
+	right arrow: import KeyboardDoubleArrowRightIcon from '@mui/icons-material/KeyboardDoubleArrowRight';
+
+	add: import AddCircleIcon from '@mui/icons-material/AddCircle';
+
+	test: import QuizIcon from '@mui/icons-material/Quiz';
+
+	change: import ChangeCircleIcon from '@mui/icons-material/ChangeCircle';
+
+	login: import LoginIcon from '@mui/icons-material/Login';
+
+	logout: import LogoutIcon from '@mui/icons-material/Logout';
+
+	checked: import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
+
+	add outlined: import AddCircleOutlineOutlinedIcon from '@mui/icons-material/AddCircleOutlineOutlined';
+
+	add box outlined: import AddBoxOutlinedIcon from '@mui/icons-material/AddBoxOutlined';
+
+	check outlined: import CheckCircleOutlineOutlinedIcon from '@mui/icons-material/CheckCircleOutlineOutlined';
+
+
+An algorithm to shaffle elements in an array:
+
+	let arr = [1,2,3,4,5,6,7,8,9];
+	let a = arr.length;
+
+	//シャッフルアルゴリズム
+	while (a) {
+	    let j = Math.floor( Math.random() * a );
+	    let t = arr[--a];
+	    arr[a] = arr[j];
+	    arr[j] = t;
+	}
+	//シャッフルされた配列の要素を順番に表示する
+	arr.forEach( function( value ) {console.log( value )} );
+
+
+
