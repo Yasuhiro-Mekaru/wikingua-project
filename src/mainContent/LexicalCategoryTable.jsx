@@ -26,9 +26,24 @@ function LexicalCategoryTable(props) {
   useEffect(() => {
     console.log('LexicalCategoryTable.jsx LexicalCategoryTable() useEffect() is called...');
 
-    // Set States for the LexicalCategoryForm Component.
-    setLexicalComponent([...lexicalComponent, <LexicalCategoryForm key={`lexical${props.props.lexicalComp.current.num}`} props={props.props} /> ]);
-    props.props.addLexicalNumber();
+    if ('initialData' in props.props){
+      console.log('LexicalCategoryTable.jsx LexicalCategoryTable() useEffect() if statement is called...');
+      for (let i=0; i<props.props.initialData.lexicalTableNumber; i++){
+        console.log('LexicalCategoryTable.jsx LexicalCategoryTable() useEffect() if for statement i: ', i);
+        // Set States for the LexicalCategoryForm Component.
+        setLexicalComponent([...lexicalComponent, <LexicalCategoryForm key={`lexical${props.props.lexicalComp.current.num}`} props={props.props} /> ]);
+        props.props.addLexicalNumber();
+      }
+    } else {
+      console.log('LexicalCategoryTable.jsx LexicalCategoryTable() useEffect() else clause is called...');
+      // Set States for the LexicalCategoryForm Component.
+      setLexicalComponent([...lexicalComponent, <LexicalCategoryForm key={`lexical${props.props.lexicalComp.current.num}`} props={props.props} /> ]);
+      props.props.addLexicalNumber();
+    }
+
+    // // Set States for the LexicalCategoryForm Component.
+    // setLexicalComponent([...lexicalComponent, <LexicalCategoryForm key={`lexical${props.props.lexicalComp.current.num}`} props={props.props} /> ]);
+    // props.props.addLexicalNumber();
   }, [])
 
 
@@ -41,10 +56,9 @@ function LexicalCategoryTable(props) {
 
 
   return (
-    <Box sx={{ p: 2 }} >
-      {/*<LexicalCategoryForm addButtonClick={addLexicalComponent} />*/}
+    <Box sx={{}} >
 
-      <Box sx={{ p: 2, marginBottom: 1, border: '1px solid grey', borderRadius: 1 }} >
+      <Box sx={{ marginBottom: 2 }} >
         <Stack spacing={2} >
           { lexicalComponent }
         </Stack>

@@ -169,13 +169,13 @@ function Registration() {
 
   return (
     <Box sx={{ p: 2 }} >
-      <Box sx={{ p: 2, marginBottom: 1, border: '1px solid grey', borderRadius: 1 }} >
+      <Box sx={{ p: 2, marginBottom: 1 }} >
         <Stack spacing={2} >
           <TextField label="Word" variant="outlined" sx={{width: '90%' }} name="word" onChange={ wordInputChange } />
         </Stack>
       </Box>
 
-      <Box sx={{ p: 2, marginBottom: 1, border: '1px solid grey', borderRadius: 1 }} >
+      <Box sx={{ p: 2, marginBottom: 1 }} >
         <Stack spacing={2} >
           <LexicalCategoryTable props={props} />
         </Stack>

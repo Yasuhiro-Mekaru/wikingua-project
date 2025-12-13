@@ -142,7 +142,7 @@ function MainContent(props) {
       <Container sx={{width: 'auto', height: '100%', padding: '0px'}} >
         {/*header*/}
         <Box sx={{width: 'auto', height: '10%'}} >
-          <Nav />
+          <Nav props={ props.mode } />
         </Box>
         {/*main*/}
         <Box sx={{width: 'auto', height: '90%'}} >

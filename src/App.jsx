@@ -23,14 +23,10 @@ function App(props) {
         <Box sx={{width: 'auto', height: '10%'}} >
           <Header />
         </Box>
-        <Box sx={{width: 'auto', height: '80%'}} >
+        <Box sx={{width: 'auto', height: '85%' }} >
           <MainContent mode={props.mode}/>
         </Box>
-        <Box sx={{width: 'auto', height: '10%'}} >
-          <Paper sx={{ position: 'fixed', bottom: 0, left: 0, right: 0 }} elevation={3}>
-            <Footer />
-          </Paper>
-        </Box>
+        <Footer />
       </Container>
     </>
   )

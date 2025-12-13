@@ -18,13 +18,37 @@ function Modification( wordDatas ) {
   console.log('Modification.jsx Modification() is called...');
   console.log('Modification.jsx Modification() wordDatas.wordDatas.current: ', wordDatas.wordDatas.current);
 
-  
+  const selectedData = wordDatas.wordDatas.current['shaffled_datas'][wordDatas.wordDatas.current['index']];
+  console.log('Modification.jsx Modification() selectedData: ', selectedData);
+
+  let lexicalTableNumber = selectedData['lexical_categories'].length;
+
+  let meaningCompNumArray = [];
+  let exampleCompNumArray = [];
+
+  selectedData['lexical_categories'].forEach((categories) => {
+    let meaningLen = categories['meaning']['translated'].length;
+    let exampleLen = categories['meaning']['examples'].length;
+    meaningCompNumArray.push(meaningLen);
+    exampleCompNumArray.push(exampleLen);
+  });
+
+  console.log('Modification.jsx Modification() lexicalTableNumber: ', lexicalTableNumber);
+  console.log('Modification.jsx Modification() meaningCompNumArray: ', meaningCompNumArray);
+  console.log('Modification.jsx Modification() exampleCompNumArray: ', exampleCompNumArray);
+
+  const initialData = {
+    selectedData: selectedData,
+    lexicalTableNumber: lexicalTableNumber,
+    meaningCompNumArray: meaningCompNumArray,
+    exampleCompNumArray: exampleCompNumArray,
+  }
 
   const meaningComp = useRef({num: 0});
   const exampleComp = useRef({num: 0});
   const lexicalComp = useRef({num: 0});
 
-  const wordData = useRef({});
+  const wordData = useRef({word: selectedData['origin']});
   const meaningDatas = useRef({});
   const exampleDatas = useRef({});
   const lexicalCategoryDatas = useRef({});
@@ -34,6 +58,8 @@ function Modification( wordDatas ) {
   // It set the numbers and passes the props to the Child Components.
   useEffect(() => {
     console.log('Modification.jsx Modification() useEffect() is called...');
+
+
   }, [])
 
 
@@ -167,6 +193,7 @@ function Modification( wordDatas ) {
     exampleInputChange: exampleInputChange,
     lexicalCategoryInputChange: lexicalCategoryInputChange,
     lexicalCategoryDatas: lexicalCategoryDatas,
+    initialData: initialData,
   };
 
 

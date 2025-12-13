@@ -7,48 +7,26 @@ import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
+import IconButton from '@mui/material/IconButton';
 
+import ChangeCircleOutlinedIcon from '@mui/icons-material/ChangeCircleOutlined';
+import CheckCircleOutlineOutlinedIcon from '@mui/icons-material/CheckCircleOutlineOutlined';
 
-// // Function for incrementing the index.
-// function incrementIndex(index, len){
-//   console.log('Examination.jsx incrementIndex() is called...');
-//   index = index + 1;
-//   if (index >= len){
-//     index = 0;
-//   }
+import ConfirmDialog from './ConfirmDialog.jsx';
 
-//   return index;
-// }
-
-
-// // Function for decrementing the index.
-// function decrementIndex(index, len){
-//   console.log('Examination.jsx decrementIndex() is called...');
-//   index = index - 1;
-//   if (index < 0){
-//     index = len - 1;
-//   }
-
-//   return index;
-// }
 
 
 // Main function.
 function Examination( wordDatas ) {
-
   console.log('Examination.jsx Examination() is called...');
   console.log('Examination.jsx Examination() wordDatas: ', wordDatas);
 
-  const [hideAnswer, setHideAnswer] = useState(false)
+  const [hideAnswer, setHideAnswer] = useState(true)
+  const [open, setOpen] = useState(false);
 
   const [index, setIndex] = useState(0);  // Array index.
-  console.log('Examination.jsx Examination() index: ', index);
-
   const len = wordDatas.wordDatas.current['shaffled_datas'].length;
-  console.log('Examination.jsx Examination() len: ', len);
-
   let show_data = wordDatas.wordDatas.current['shaffled_datas'][index];
-  console.log('show_data: ', show_data);
 
 
   // Function for incrementing index.
@@ -93,8 +71,25 @@ function Examination( wordDatas ) {
   });
 
 
+  const handleDialogOpen = () => {
+    setOpen(true);
+  };
+
+  const handleDialogClose = () => {
+    setOpen(false);
+  };
+
+  const props = {
+    open: open,
+    handleDialogClose: handleDialogClose,
+  }
+
+
+
   return (
     <Card variant="outlined" sx={{ width: 'auto', height: '100%', padding: 2}} {...handlers}>
+
+      <ConfirmDialog props={ props } />
 
       <Box sx={{ p: 2 }} >
           <Typography gutterBottom variant="h3" component="div">
@@ -127,12 +122,18 @@ function Examination( wordDatas ) {
       <Divider />
 
       <Box sx={{ p: 2 }}>
-        <Typography gutterBottom variant="body2">
+        {/*<Typography gutterBottom variant="body2">
           Move to another page
-        </Typography>
-        <Stack direction="row" spacing={1}>
-          <Chip color="primary" label={hideAnswer?'Show Answer': 'Hide Answer'} size="big" onClick={ handleHideAnswer } />
+        </Typography>*/}
+        <Stack direction="row" spacing={4}>
+          {/*<Chip color="primary" label={hideAnswer?'Show Answer': 'Hide Answer'} size="big" onClick={ handleHideAnswer } />*/}
           {/*<Chip label="Back" size="small" onClick={() => setIndex(decrementIndex(index, len))}/>*/}
+          <IconButton color="primary" aria-label="change" onClick={ handleHideAnswer }>
+            <ChangeCircleOutlinedIcon style={{fontSize: '30px' }} />
+          </IconButton >
+          <IconButton color="primary" aria-label="check" onClick={ handleDialogOpen } >
+            <CheckCircleOutlineOutlinedIcon style={{fontSize: '30px' }} />
+          </IconButton >
         </Stack>
       </Box>
     </Card>

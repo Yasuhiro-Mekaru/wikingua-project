@@ -7,7 +7,9 @@ The commands I used to setup the environment
 
 	npm i react-swipeable  // install swipeable  https://nearform.com/open-source/react-swipeable/docs/
 
+	npm install --save react-modal
 
+	
 
 
 Icons ( https://mui.com/material-ui/material-icons/ )
@@ -33,6 +35,10 @@ Icons ( https://mui.com/material-ui/material-icons/ )
 	add box outlined: import AddBoxOutlinedIcon from '@mui/icons-material/AddBoxOutlined';
 
 	check outlined: import CheckCircleOutlineOutlinedIcon from '@mui/icons-material/CheckCircleOutlineOutlined';
+
+	home outlined: import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
+
+	change outlined: import ChangeCircleOutlinedIcon from '@mui/icons-material/ChangeCircleOutlined';
 
 
 An algorithm to shaffle elements in an array:

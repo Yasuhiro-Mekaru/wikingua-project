@@ -25,11 +25,32 @@ function LexicalCategoryForm({ props }) {
   useEffect(() => {
     console.log('LexicalCategoryForm.jsx LexicalCategoryForm() useEffect() is called...');
     
-    setMeaningComponent([...meaningComponent, <MeaningTextField key={`meaning${props.meaningComp.current.num}`} props={props} meaningInputChange={props.meaningInputChange} /> ]);
-    props.addMeaningNumber();
+    if ('initialData' in props ) {
+      console.log('LexicalCategoryForm.jsx LexicalCategoryForm() useEffect() if statement is called...');
+      for (let i=0; i<props.initialData.meaningCompNumArray.length; i++) {
+        setMeaningComponent([...meaningComponent, <MeaningTextField key={`meaning${props.meaningComp.current.num}`} props={props} meaningInputChange={props.meaningInputChange} /> ]);
+        props.addMeaningNumber();
+      }
+
+      for (let i=0; i<props.initialData.exampleCompNumArray.length; i++) {
+        setExampleComponent([...exampleComponent, <ExampleTextField key={`example${props.exampleComp.current.num}`} props={props} exampleInputChange={props.exampleInputChange} /> ]);
+        props.addExampleNumber();
+      }
+
+    } else {
+      console.log('LexicalCategoryForm.jsx LexicalCategoryForm() useEffect() else clause is called...');
+      setMeaningComponent([...meaningComponent, <MeaningTextField key={`meaning${props.meaningComp.current.num}`} props={props} meaningInputChange={props.meaningInputChange} /> ]);
+      props.addMeaningNumber();
+      
+      setExampleComponent([...exampleComponent, <ExampleTextField key={`example${props.exampleComp.current.num}`} props={props} exampleInputChange={props.exampleInputChange} /> ]);
+      props.addExampleNumber();
+    }
+
+    // setMeaningComponent([...meaningComponent, <MeaningTextField key={`meaning${props.meaningComp.current.num}`} props={props} meaningInputChange={props.meaningInputChange} /> ]);
+    // props.addMeaningNumber();
     
-    setExampleComponent([...exampleComponent, <ExampleTextField key={`example${props.exampleComp.current.num}`} props={props} exampleInputChange={props.exampleInputChange} /> ]);
-    props.addExampleNumber();
+    // setExampleComponent([...exampleComponent, <ExampleTextField key={`example${props.exampleComp.current.num}`} props={props} exampleInputChange={props.exampleInputChange} /> ]);
+    // props.addExampleNumber();
   }, [])
 
 
@@ -61,7 +82,7 @@ function LexicalCategoryForm({ props }) {
   ];
 
   return (
-    <Box sx={{ p: 2, border: '1px solid grey', borderRadius: 1}} >
+    <Box sx={{}} >
       <Stack spacing={2} >
         <TextField label="Lexical Category" variant="outlined" select sx={{ width: '50%' }} defaultValue="" name={`lexial${props.lexicalComp.current.num}`} id={`lexial${props.lexicalComp.current.num}`} onChange={props.lexicalCategoryInputChange} >
           {
